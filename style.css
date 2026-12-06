@@ -437,7 +437,6 @@ html:lang(en) .work-original{display:none}
 
 /* Dark variant of the teaser card for the unannounced YouTube project; same layout as The Village Barber 2. */
 .season-two.teaser-dark{background:var(--green);color:var(--cream)}
-.teaser-dark .season-number{color:var(--lime);transform:translateY(.22em)}
 /* Pin teaser titles to the top so cards with one or two bottom lines line up. */
 .season-two .season-center{margin:4% 0 auto}
 
