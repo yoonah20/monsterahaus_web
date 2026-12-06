@@ -492,21 +492,24 @@ html:lang(ko) .work-meta .status,html:lang(ja) .work-meta .status{font-size:12px
 @media(min-width:1001px){.poster-grid .poster:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
 }
 
-/* Stacked seasons: season 1 sits behind on the left, season 2 in front on the right.
-   Hovering the back poster lifts it forward. On tablets and phones the pair spans the row. */
-.work-stack{--stack-card:66.667%;--back-left:0%;--front-left:33.333%}
+/* Stacked seasons fanned out like cards: season 1 behind on the left tilts left, season 2 in front tilts right,
+   both pivoting at the bottom. Hovering the stack opens the fan a little; hovering the back poster lifts it forward.
+   On tablets and phones the pair spans the row. */
+.work-stack{--stack-card:62%;--back-left:4%;--front-left:34%;--back-tilt:-4deg;--front-tilt:3deg}
 .poster-stack{position:relative}
 .poster-stack::before{content:"";display:block;padding-top:calc(var(--stack-card) * 1.416)}
-.poster-stack>.poster{position:absolute;top:0;width:var(--stack-card);transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .3s}
-.poster-stack>.stack-back{left:var(--back-left);z-index:1;transform:scale(.94);transform-origin:left center;filter:brightness(.88)}
-.poster-stack>.stack-front{left:var(--front-left);z-index:2;box-shadow:-14px 0 28px #203e3038}
-.poster-stack>.stack-back:hover,.poster-stack>.stack-back:focus-visible{z-index:3;transform:none;filter:none}
+.poster-stack>.poster{position:absolute;top:0;width:var(--stack-card);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s}
+.poster-stack>.stack-back{left:var(--back-left);z-index:1;transform:rotate(var(--back-tilt));filter:brightness(.9)}
+.poster-stack>.stack-front{left:var(--front-left);z-index:2;transform:rotate(var(--front-tilt));box-shadow:-12px 6px 28px #203e3038}
+.poster-stack>.stack-back:hover,.poster-stack>.stack-back:focus-visible{z-index:3;filter:none}
+@media(hover:hover){.work-stack:hover{--back-tilt:-6deg;--front-tilt:4.5deg}}
 .work-stack .work-meta+.work-meta{margin-top:2px}
 .poster-stack>.stack-back:not(:hover):not(:focus-visible) .watch{opacity:0}
+.work-stack .work-title{margin-top:18px}
 @media(hover:hover){
  .work.work-stack:hover .poster img{transform:none}
  .work-stack .poster:hover img{transform:scale(1.05)}
 }
 @media(max-width:1000px){
- .work-stack{grid-column:1/-1;--stack-card:48.5%;--back-left:9%;--front-left:42.5%}
+ .work-stack{grid-column:1/-1;--stack-card:46%;--back-left:10%;--front-left:44%}
 }
