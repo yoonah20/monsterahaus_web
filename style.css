@@ -505,6 +505,7 @@ html:lang(ko) .work-meta .status,html:lang(ja) .work-meta .status{font-size:12px
 .work-stack .work-meta+.work-meta{margin-top:2px}
 .poster-stack>.stack-back:not(:hover):not(:focus-visible) .watch{opacity:0}
 .work-stack .work-title{margin-top:18px}
+@media(min-width:1001px){.work-stack .work-title,.work-stack .work-meta{max-width:calc(100% / 1.5)}}
 @media(hover:hover){
  .work.work-stack:hover .poster img{transform:none}
  .work-stack .poster:hover img{transform:scale(1.05)}
