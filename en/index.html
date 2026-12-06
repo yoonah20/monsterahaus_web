@@ -30,23 +30,22 @@
 </header>
 <main>
 <section class="works section" id="works" aria-labelledby="works-title">
-<div class="section-line"><h1 id="works-title">Stories we create<span class="period">.</span></h1><div class="works-nav"><button type="button" data-dir="-1" aria-label="Previous works" aria-controls="works-list"><span aria-hidden="true">←</span></button><button type="button" data-dir="1" aria-label="Next works" aria-controls="works-list"><span aria-hidden="true">→</span></button></div></div>
+<div class="section-line"><h1 id="works-title">Stories we create<span class="period">.</span></h1></div>
 <div class="poster-grid" id="works-list">
-<article class="work">
-<a class="poster poster-image" href="https://www.youtube.com/playlist?list=PLgbB1gJhmG7DCP3flJX_7QLspehWe-e1h" target="_blank" rel="noopener noreferrer" aria-label="Watch The Village Barber — YouTube, opens in a new tab"><img src="../assets/bogum-poster.webp" alt="Official poster for The Village Barber: Park Bo-gum, Lee Sang-yi, and Kwak Dong-yeon at a snowy village barbershop." width="1000" height="1416" fetchpriority="high"><span class="watch">Watch now <span aria-hidden="true">↗</span></span></a>
-<div class="work-title"><h2>The Village Barber</h2><span>tvN</span></div><p class="work-meta"><span class="work-original">The Village Barber</span> <span>Jan 30, 2026</span></p>
-</article>
-<article class="work">
-<a class="poster poster-image" href="https://www.youtube.com/playlist?list=PLNSqtdfVsHy8" target="_blank" rel="noopener noreferrer" aria-label="Watch The Village Barber 2 — YouTube, opens in a new tab"><img src="../assets/bogum2-poster.webp" alt="Official poster for The Village Barber 2: Park Bo-gum smiling with a hair tool in a seaside barbershop." width="1000" height="1416"><span class="watch">Watch now <span aria-hidden="true">↗</span></span></a>
-<div class="work-title"><h2>The Village Barber 2</h2><span>tvN</span></div><p class="work-meta"><span class="work-original">The Village Barber 2</span> <span>Nov 29, 2026</span></p>
+<article class="work work-stack">
+<div class="poster-stack">
+<a class="poster poster-image stack-back" href="https://www.youtube.com/playlist?list=PLgbB1gJhmG7DCP3flJX_7QLspehWe-e1h" target="_blank" rel="noopener noreferrer" aria-label="Watch The Village Barber — YouTube, opens in a new tab"><img src="../assets/bogum-poster.webp" alt="Official poster for The Village Barber: Park Bo-gum, Lee Sang-yi, and Kwak Dong-yeon at a snowy village barbershop." width="1000" height="1416" fetchpriority="high"><span class="watch">Watch now <span aria-hidden="true">↗</span></span></a>
+<a class="poster poster-image stack-front" href="https://www.youtube.com/playlist?list=PLNSqtdfVsHy8" target="_blank" rel="noopener noreferrer" aria-label="Watch The Village Barber 2 — YouTube, opens in a new tab"><img src="../assets/bogum2-poster.webp" alt="Official poster for The Village Barber 2: Park Bo-gum smiling with a hair tool in a seaside barbershop." width="1000" height="1416"><span class="watch">Watch now <span aria-hidden="true">↗</span></span></a>
+</div>
+<div class="work-title"><h2>The Village Barber</h2><span>tvN</span></div><p class="work-meta"><span>Season 1</span> <span>Jan 30, 2026</span></p><p class="work-meta"><span>Season 2</span> <span>Nov 29, 2026</span></p>
 </article>
 <article class="work">
 <a class="poster poster-image" href="https://wegohigh.kr" target="_blank" rel="noopener noreferrer" aria-label="Apply to join We Go High — wegohigh.kr, opens in a new tab"><img src="../assets/we-go-high-poster-ivory.webp" alt="Poster for We Go High: the handwritten We go High logo in red on ivory." width="1054" height="1493"><span class="watch is-pinned">Apply now <span aria-hidden="true">↗</span></span></a>
 <div class="work-title"><h2>We Go High</h2><span>Netflix</span></div><p class="work-meta"><span class="work-original">We Go High</span> <span class="status">COMING SOON</span></p>
 </article>
 <article class="work">
-<div class="poster season-two teaser-dark" role="img" aria-label="New YouTube project. Coming in 2027."><div class="season-center"><p>Under wraps.<br>For now.<span class="season-number">*</span></p></div><div class="teaser-bottom"><span>COMING 2027</span></div></div>
-<div class="work-title"><h2>Untitled</h2><span>YouTube</span></div><p class="work-meta"><span class="work-original">Untitled</span> <span class="status">COMING SOON</span></p>
+<div class="poster season-two teaser-dark" role="img" aria-label="LOVE is Y... — New YouTube project. Coming in 2027."><div class="season-center"><p>LOVE<br>is Y...<span class="season-number">*</span></p></div><div class="teaser-bottom"><span>COMING 2027</span></div></div>
+<div class="work-title"><h2>LOVE is Y...</h2><span>YouTube</span></div><p class="work-meta"><span class="status">COMING SOON</span></p>
 </article>
 </div>
 <div class="section-end" aria-hidden="true"></div>
@@ -71,25 +70,6 @@
 document.querySelectorAll('[data-until]').forEach(el => {
   if (Date.now() >= Date.parse(el.dataset.until + 'T00:00:00+09:00')) el.remove();
 });
-(() => {
-  const list = document.getElementById('works-list');
-  const buttons = document.querySelectorAll('.works-nav button');
-  const update = () => {
-    const end = list.scrollWidth - list.clientWidth;
-    const focused = document.activeElement;
-    buttons[0].disabled = list.scrollLeft <= 1;
-    buttons[1].disabled = list.scrollLeft >= end - 1;
-    if (focused && focused.disabled) buttons[focused === buttons[0] ? 1 : 0].focus();
-  };
-  buttons.forEach(button => button.addEventListener('click', () => {
-    const card = list.querySelector('.work');
-    const step = card.offsetWidth + parseFloat(getComputedStyle(list).columnGap);
-    list.scrollBy({ left: step * Number(button.dataset.dir), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }));
-  list.addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  update();
-})();
 </script>
 </body>
 </html>
