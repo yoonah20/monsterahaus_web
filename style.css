@@ -497,10 +497,13 @@ html:lang(ko) .work-meta .status,html:lang(ja) .work-meta .status{font-size:12px
 .work-stack{--stack-card:62%;--back-left:4%;--front-left:34%;--back-tilt:-4deg;--front-tilt:3deg}
 .poster-stack{position:relative}
 .poster-stack::before{content:"";display:block;padding-top:calc(var(--stack-card) * 1.416)}
-.poster-stack>.poster{position:absolute;top:0;width:var(--stack-card);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .3s}
-.poster-stack>.stack-back{left:var(--back-left);z-index:1;transform:rotate(var(--back-tilt));filter:brightness(.9)}
-.poster-stack>.stack-front{left:var(--front-left);z-index:2;transform:rotate(var(--front-tilt));box-shadow:-12px 6px 28px #203e3038}
-.poster-stack>.stack-back:hover,.poster-stack>.stack-back:focus-visible{z-index:3;filter:none}
+.poster-stack>.poster{position:absolute;top:0;width:var(--stack-card);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.2,1),filter .35s,box-shadow .35s,z-index 0s .16s}
+.poster-stack>.stack-back{left:var(--back-left);z-index:1;transform:translate(var(--back-dx,0%),var(--back-dy,0%)) rotate(var(--back-tilt));filter:brightness(.9)}
+.poster-stack>.stack-front{left:var(--front-left);z-index:2;transform:translate(var(--front-dx,0%),0) rotate(var(--front-tilt));box-shadow:-12px 6px 28px #203e3038}
+/* Swapping: the back poster slides out to the left while the front one eases right, and the layers trade places mid-way. */
+.poster-stack>.stack-back:hover,.poster-stack>.stack-back:focus-visible{z-index:3;filter:none;box-shadow:12px 6px 28px #203e3038}
+.poster-stack:has(>.stack-back:hover),.poster-stack:has(>.stack-back:focus-visible){--back-dx:-7%;--back-dy:-2%;--back-tilt:-8deg;--front-dx:0%;--front-tilt:5deg}
+.poster-stack:has(>.stack-back:hover)>.stack-front,.poster-stack:has(>.stack-back:focus-visible)>.stack-front{filter:brightness(.9);box-shadow:none}
 @media(hover:hover){.work-stack:hover{--back-tilt:-6deg;--front-tilt:4.5deg}}
 .work-stack .work-meta+.work-meta{margin-top:2px}
 .poster-stack>.stack-back:not(:hover):not(:focus-visible) .watch{opacity:0}
