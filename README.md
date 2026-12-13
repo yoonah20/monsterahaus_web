@@ -27,6 +27,10 @@ python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 
 빌드가 `en/index.html`, `ja/index.html`을 재생성하고 기존 호스팅 설정에 맞게 `dist/`를 만듭니다. 생성된 언어 페이지를 직접 수정하지 마세요. 빌드는 미번역 한국어 원문, 번역 키 불일치, 파일/섹션/언어 링크, 현재 언어 표시, 페이지 구조를 검사합니다. 하위 경로에 올려도 상대 경로로 자산과 언어 페이지가 연결됩니다.
 
+## 프로그램 인덱스
+
+작품 및 PD 이력은 HTML `details`로 펼칩니다. 각 그룹에서 처음 열릴 항목 하나에만 `open`을 지정합니다. `assets/site.js`는 제작진과 회사 소개를 대화상자로 열고, JavaScript를 사용할 수 없으면 본문 링크로 접근합니다. Pretendard Bold와 라이선스는 `assets/`에 있습니다. 작품별 신청 및 영상 주소와 시즌 날짜는 배포 전에 확인하세요.
+
 ## 표기 및 번역 검토
 
 - 사용자 확정: Monsterahaus, Park Jinkyung, Lee Jaeseok.

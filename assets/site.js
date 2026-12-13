@@ -1,0 +1,34 @@
+// Without native dialogs the links still lead to the in-page sections.
+if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+  for (const panel of document.querySelectorAll('.panel')) {
+    const dialog = document.createElement('dialog');
+    dialog.setAttribute('aria-labelledby', panel.getAttribute('aria-labelledby'));
+    panel.before(dialog);
+    dialog.append(panel);
+
+    const hash = '#' + panel.id;
+    const links = document.querySelectorAll('a[href="' + hash + '"]');
+    for (const link of links) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        link.focus({preventScroll: true});
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    }
+
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('.close')) {
+        event.preventDefault();
+        dialog.close();
+      }
+    });
+    // Honour bookmarks from the previous site.
+    if (location.hash === hash) {
+      history.replaceState(null, '', location.pathname + location.search);
+      dialog.showModal();
+    }
+  }
+}
