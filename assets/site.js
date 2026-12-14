@@ -6,6 +6,19 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
     panel.before(dialog);
     dialog.append(panel);
 
+    const lastProfile = panel.querySelector('.person:last-child');
+    if (lastProfile) {
+      // Follow the last row as it expands, including when another row collapses.
+      const revealCredits = new ResizeObserver(() => {
+        if (dialog.open && lastProfile.open) dialog.scrollTop = dialog.scrollHeight;
+      });
+      lastProfile.addEventListener('toggle', () => {
+        if (lastProfile.open) revealCredits.observe(lastProfile);
+        else revealCredits.disconnect();
+      });
+      dialog.addEventListener('close', () => revealCredits.disconnect());
+    }
+
     const hash = '#' + panel.id;
     const links = document.querySelectorAll('a[href="' + hash + '"]');
     for (const link of links) {
