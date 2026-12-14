@@ -50,3 +50,16 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
     }
   }
 }
+
+const languages = document.querySelector('.language-switch');
+function dismissLanguages(event) {
+  if (!languages.contains(event.target)) languages.open = false;
+}
+document.addEventListener('click', dismissLanguages);
+document.addEventListener('focusin', dismissLanguages);
+languages.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && languages.open) {
+    languages.open = false;
+    languages.querySelector('summary').focus();
+  }
+});
