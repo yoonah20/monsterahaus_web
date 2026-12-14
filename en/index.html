@@ -39,7 +39,7 @@
       <h1 id="works-title">PROGRAM INDEX</h1>
       <span>SEOUL　 /　 EST. 2025</span>
     </div>
-    <details class="program" name="program">
+    <details class="program" name="program" open>
       <summary><small>01</small><strong>The Village Barber</strong><b>tvN</b></summary>
       <div class="feature">
         <a class="art barber" href="https://www.youtube.com/playlist?list=PLNSqtdfVsHy8" target="_blank" rel="noopener noreferrer" aria-label="Watch The Village Barber 2 — YouTube, opens in a new tab">
@@ -59,14 +59,14 @@
           </a>
           <a class="season" href="https://www.youtube.com/playlist?list=PLNSqtdfVsHy8" target="_blank" rel="noopener noreferrer">
             <img src="../assets/bogum2-poster.webp" alt="" width="42" height="60">
-            <span>Season 2<small>Nov 29, 2026</small></span>
+            <span>Season 2 <b class="on-air">ON AIR</b><small>Nov 29, 2026</small></span>
             <strong>Watch now ↗</strong>
           </a>
           </div>
         </div>
       </div>
     </details>
-    <details class="program" name="program" open>
+    <details class="program" name="program">
       <summary><small>02</small><strong>We Go High</strong><b>Netflix</b></summary>
       <div class="feature">
         <a class="art audition" href="https://wegohigh.kr" target="_blank" rel="noopener noreferrer" aria-label="Apply to join We Go High — wegohigh.kr, opens in a new tab">
@@ -97,14 +97,6 @@
       </div>
     </details>
   </section>
-  <script>
-    // Choose before the first paint. Without JavaScript, We Go High stays open.
-    if (Math.random() < 0.5) {
-      const [barber, audition] = document.querySelectorAll('#works .program');
-      audition.open = false;
-      barber.open = true;
-    }
-  </script>
   <section id="people" class="panel" aria-labelledby="people-title">
     <div class="caption"><span>PEOPLE　 /　 05</span><a href="#works" aria-label="Close" class="close">×</a></div>
     <h2 id="people-title">Meet the creators<span>.</span></h2>

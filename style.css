@@ -87,7 +87,13 @@ details[open] > summary, summary:hover { color: var(--olive) }
 .season { padding: 10px 0; gap: 14px; border-top: 1px solid #ffffff55; font-size: 14px }
 .season span { margin-right: auto }
 .season small { display: block; margin-top: 4px; font-weight: normal }
-.season strong { color: var(--lime) }
+.season strong { color: var(--lime); white-space: nowrap }
+.on-air {
+  display: inline-flex; align-items: center; gap: 5px; margin-left: 5px;
+  font: bold 11px/1.4 monospace; letter-spacing: .06em; color: var(--lime);
+  white-space: nowrap; vertical-align: middle;
+}
+.on-air::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff7267 }
 footer { gap: 12px; flex-wrap: wrap; padding: 20px 0; font-size: 12px }
 footer a:first-child { font: 700 13px Pretendard, sans-serif }
 
@@ -208,4 +214,10 @@ address span { display: inline-block; margin-right: 10px }
 @media (max-width: 510px) {
   header { flex-wrap: wrap; gap: 0 8px }
   nav { order: 3; width: 100% }
+}
+
+@media (max-width: 359px), (min-width: 701px) and (max-width: 820px) {
+  .barber + .info { padding-inline: 14px }
+  .season { gap: 7px; font-size: 13px }
+  .on-air { margin-left: 1px; gap: 3px; letter-spacing: 0 }
 }
