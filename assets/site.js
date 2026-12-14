@@ -29,7 +29,7 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
         link.focus({preventScroll: true});
         dialog.classList.toggle('pointer-open', event.detail > 0);
         dialog.showModal();
-        dialog.scrollTop = 0;
+        dialog.scrollTop = lastProfile?.open ? dialog.scrollHeight : 0;
       });
     }
 
