@@ -14,11 +14,14 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         link.focus({preventScroll: true});
+        dialog.classList.toggle('pointer-open', event.detail > 0);
         dialog.showModal();
         dialog.scrollTop = 0;
       });
     }
 
+    // Restore the focus ring as soon as keyboard navigation starts.
+    dialog.addEventListener('keydown', () => dialog.classList.remove('pointer-open'));
     dialog.addEventListener('click', event => {
       if (event.target === dialog || event.target.closest('.close')) {
         event.preventDefault();
