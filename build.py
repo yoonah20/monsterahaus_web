@@ -2,6 +2,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
+import hashlib
 import json
 import re
 import shutil
@@ -28,7 +29,15 @@ class Page(HTMLParser):
             elif v and not urlparse(v).scheme: self.files.append(unquote(urlparse(v).path))
 
 def generate():
-    source = (root / 'index.html').read_text()
+    # Refresh the stylesheet URL on all three pages whenever its contents change.
+    index = root / 'index.html'
+    original = index.read_text()
+    version = hashlib.sha256((root / 'style.css').read_bytes()).hexdigest()[:12]
+    source, count = re.subn(r'href="style[.]css(?:[?]v=[^"]*)?"',
+                            f'href="style.css?v={version}"', original)
+    assert count == 1, 'Expected one stylesheet link'
+    if source != original:
+        index.write_text(source)
     catalogs = {lang: json.loads((root / 'locales' / f'{lang}.json').read_text()) for lang in languages[1:]}
     assert catalogs['en'].keys() == catalogs['ja'].keys(), 'Translation keys differ'
     for lang, catalog in catalogs.items():
@@ -39,7 +48,7 @@ def generate():
         page = pattern.sub(lambda match: catalog[match[0]], source)
         page = page.replace('<html lang="ko">', f'<html lang="{lang}">')
         page = page.replace('href="assets/', 'href="../assets/').replace('src="assets/', 'src="../assets/')
-        page = page.replace('href="style.css"', 'href="../style.css"')
+        page = page.replace('href="style.css?', 'href="../style.css?')
         page = page.replace('href="index.html"', 'href="../index.html"')
         page = page.replace('href="en/index.html"', 'href="../en/index.html"').replace('href="ja/index.html"', 'href="../ja/index.html"')
         page = page.replace(' aria-current="page"', '').replace(f'lang="{lang}" hreflang="{lang}"', f'lang="{lang}" hreflang="{lang}" aria-current="page"')
