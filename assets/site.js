@@ -33,8 +33,10 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
       });
     }
 
-    // Restore the focus ring as soon as keyboard navigation starts.
-    dialog.addEventListener('keydown', () => dialog.classList.remove('pointer-open'));
+    // Show keyboard focus on Tab, not on screenshot shortcuts.
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Tab') dialog.classList.remove('pointer-open');
+    });
     dialog.addEventListener('click', event => {
       if (event.target === dialog || event.target.closest('.close')) {
         event.preventDefault();
