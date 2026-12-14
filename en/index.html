@@ -97,6 +97,14 @@
       </div>
     </details>
   </section>
+  <script>
+    // Choose before the first paint. Without JavaScript, We Go High stays open.
+    if (Math.random() < 0.5) {
+      const [barber, audition] = document.querySelectorAll('#works .program');
+      audition.open = false;
+      barber.open = true;
+    }
+  </script>
   <section id="people" class="panel" aria-labelledby="people-title">
     <div class="caption"><span>PEOPLE　 /　 05</span><a href="#works" aria-label="Close" class="close">×</a></div>
     <h2 id="people-title">Meet the creators<span>.</span></h2>
