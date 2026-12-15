@@ -95,13 +95,15 @@ details[open] > summary, summary:hover { color: var(--olive) }
 .action:focus-visible { outline-color: var(--cream) }
 .seasons { width: 100% }
 .season { padding: 10px 0; gap: 14px; border-top: 1px solid #ffffff55; font-size: 14px }
-.season span { margin-right: auto }
+.season > span { margin-right: auto }
 .season small { display: block; margin-top: 4px; font-weight: normal }
 .season strong { color: var(--lime); white-space: nowrap }
+.season-title { display: flex; align-items: center; gap: 8px; white-space: nowrap }
 .on-air {
-  display: inline-flex; align-items: center; gap: 5px; margin-left: 5px;
+  position: relative; top: 1px;
+  display: flex; align-items: center; gap: 5px;
   font: bold 11px/1.4 monospace; letter-spacing: .06em; color: var(--lime);
-  white-space: nowrap; vertical-align: middle;
+  white-space: nowrap;
 }
 .on-air::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #ff7267 }
 footer { gap: 12px; flex-wrap: wrap; padding: 20px 0; font-size: 12px }
@@ -152,7 +154,9 @@ em { color: var(--lime); font-style: normal }
 .studio-social a { display: block; padding: 8px 0; text-decoration: underline; text-underline-offset: 4px }
 address { margin-top: 22px; font: normal 13px/1.7 Arial,sans-serif }
 address span { display: inline-block; margin-right: 10px }
+@keyframes on-air-pulse { 50% { opacity: .28 } }
 @media (prefers-reduced-motion: no-preference) {
+  .on-air::before { animation: on-air-pulse 2.4s ease-in-out infinite }
   @supports (interpolate-size: allow-keywords) {
     details:where(:not(.language-switch)) { interpolate-size: allow-keywords }
     details:where(:not(.language-switch))::details-content {
@@ -233,7 +237,8 @@ address span { display: inline-block; margin-right: 10px }
 @media (max-width: 359px), (min-width: 701px) and (max-width: 820px) {
   .barber + .info { padding-inline: 14px }
   .season { gap: 7px; font-size: 13px }
-  .on-air { margin-left: 1px; gap: 3px; letter-spacing: 0 }
+  .season-title { gap: 4px }
+  .on-air { gap: 3px; letter-spacing: 0 }
 }
 
 @media (max-width: 700px) and (max-height: 640px) {
