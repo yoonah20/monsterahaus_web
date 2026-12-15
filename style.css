@@ -245,3 +245,52 @@ address span { display: inline-block; margin-right: 10px }
   .filmography { padding-bottom: 12px }
   .filmography li { padding-block: 5px; row-gap: 3px }
 }
+
+/* Keep the moving layers inside the original artwork and link bounds. */
+.barber-scene, .scenery, .scenery-fill, .scenery-fill::before, .scenery::after, .art::after, .teaser::after {
+  position: absolute; inset: 0; pointer-events: none;
+}
+.teaser { position: relative; overflow: hidden }
+@media (prefers-reduced-motion: no-preference) {
+  .feature :is(.art, .teaser) { --x: 0; --y: 0; --lift: 0 }
+  .program[open] :is(.barber-scene, .audition img, .teaser span),
+  .program[open] .scenery::after,
+  .program[open] :is(.art, .teaser)::after {
+    transition: transform .65s cubic-bezier(.2,.7,.25,1), opacity .55s, text-shadow .65s;
+  }
+  .barber-scene {
+    transform: translate(calc(var(--x) * 1.2%), calc(var(--y) * 1.3%)) scale(calc(1 + var(--lift) * .055));
+    transform-origin: 50% 40%;
+  }
+  @supports (mask-image: url("")) or (-webkit-mask-image: url("")) {
+    /* Clip the moving photo too, so the people never reappear behind themselves. */
+    .scenery {
+      -webkit-mask: url("assets/barber-scenery.png") 44% 21% / cover no-repeat;
+      mask: url("assets/barber-scenery.png") 44% 21% / cover no-repeat;
+    }
+    /* Extend nearby sky and water colours into the narrow disoccluded strips. */
+    .scenery-fill { filter: url(#extend-sky) }
+    .scenery-fill::before, .scenery::after {
+      -webkit-mask: url("assets/barber-inset.png") 44% 21% / cover no-repeat;
+      mask: url("assets/barber-inset.png") 44% 21% / cover no-repeat;
+      content: ""; background: url("assets/bogum-cover-2x.webp") 44% 21% / cover no-repeat;
+    }
+    .scenery::after {
+      transform: translate(calc(var(--x) * -1.55%), calc(var(--y) * -1.7%));
+    }
+  }
+  .audition img {
+    transform: perspective(950px) rotateX(calc(var(--y) * -5deg)) rotateY(calc(var(--x) * 6deg))
+      translateX(calc(var(--x) * .65%)) scale(calc(1 + var(--lift) * .035));
+  }
+  .teaser span {
+    transform: perspective(850px) rotateX(calc(var(--y) * -9deg)) rotateY(calc(var(--x) * 12deg))
+      translate(calc(var(--x) * 4%), calc(var(--y) * 6%)) scale(calc(1 + var(--lift) * .065));
+    text-shadow: calc(var(--x) * -.055em) calc(var(--lift) * .065em) .05em rgb(32 62 48 / calc(var(--lift) * .18));
+  }
+  .art::after, .teaser::after {
+    content: ""; inset: -55%; opacity: var(--lift);
+    background: linear-gradient(115deg, transparent 35%, #fff3 49%, transparent 63%);
+    transform: translateX(calc(var(--x) * 35%));
+  }
+}

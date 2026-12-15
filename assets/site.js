@@ -77,3 +77,45 @@ languages.addEventListener('keydown', event => {
     languages.querySelector('summary').focus();
   }
 });
+
+// A single reveal on touch screens, with pointer tracking on desktop.
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+for (const cover of document.querySelectorAll('.program .art, .program .teaser')) {
+  const program = cover.closest('details');
+  let sweep, settle;
+  function pose(x, y, lift) {
+    cover.style.setProperty('--x', x);
+    cover.style.setProperty('--y', y);
+    cover.style.setProperty('--lift', lift);
+  }
+  function reset() {
+    clearTimeout(sweep);
+    clearTimeout(settle);
+    pose(0, 0, 0);
+  }
+  function reveal() {
+    reset();
+    if (!program.open || reducedMotion.matches) return;
+    pose(-.8, .4, 1);
+    sweep = setTimeout(() => pose(.8, -.4, 1), 680);
+    settle = setTimeout(reset, 1550);
+  }
+  program.addEventListener('toggle', reveal);
+  if (program.open) {
+    const photo = cover.querySelector('img');
+    if (photo && !photo.complete) photo.addEventListener('load', reveal, { once: true });
+    else requestAnimationFrame(reveal);
+  }
+  cover.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+    clearTimeout(sweep);
+    clearTimeout(settle);
+    const rect = cover.getBoundingClientRect();
+    pose(2 * (event.clientX - rect.left) / rect.width - 1,
+         2 * (event.clientY - rect.top) / rect.height - 1, 1);
+  });
+  cover.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') reset();
+  });
+  reducedMotion.addEventListener('change', reset);
+}
