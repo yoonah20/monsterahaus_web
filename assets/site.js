@@ -6,17 +6,30 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
     panel.before(dialog);
     dialog.append(panel);
 
-    const lastProfile = panel.querySelector('.person:last-child');
-    if (lastProfile) {
-      // Follow the last row as it expands, including when another row collapses.
-      const revealCredits = new ResizeObserver(() => {
-        if (dialog.open && lastProfile.open) dialog.scrollTop = dialog.scrollHeight;
-      });
-      lastProfile.addEventListener('toggle', () => {
-        if (lastProfile.open) revealCredits.observe(lastProfile);
-        else revealCredits.disconnect();
-      });
-      dialog.addEventListener('close', () => revealCredits.disconnect());
+    const profiles = panel.querySelectorAll('.person');
+    const caption = panel.querySelector('.caption');
+    function revealCredits() {
+      const profile = panel.querySelector('.person[open]');
+      if (!dialog.open || !profile) return;
+
+      const row = profile.getBoundingClientRect();
+      const top = caption.getBoundingClientRect().bottom;
+      const bottom = dialog.getBoundingClientRect().bottom;
+      // Keep the name visible if the full profile is taller than the available space.
+      if (row.top < top || row.height > bottom - top) {
+        dialog.scrollTop += row.top - top;
+      } else if (row.bottom > bottom) {
+        dialog.scrollTop += row.bottom - bottom;
+      }
+    }
+
+    if (profiles.length) {
+      // A collapsing row above the selection also changes its position.
+      const observer = new ResizeObserver(revealCredits);
+      for (const profile of profiles) {
+        observer.observe(profile);
+        profile.addEventListener('toggle', revealCredits);
+      }
     }
 
     const hash = '#' + panel.id;
@@ -29,7 +42,8 @@ if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.show
         link.focus({preventScroll: true});
         dialog.classList.toggle('pointer-open', event.detail > 0);
         dialog.showModal();
-        dialog.scrollTop = lastProfile?.open ? dialog.scrollHeight : 0;
+        dialog.scrollTop = 0;
+        revealCredits();
       });
     }
 
