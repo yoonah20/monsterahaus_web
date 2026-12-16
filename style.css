@@ -294,10 +294,3 @@ address span { display: inline-block; margin-right: 10px }
     transform: translateX(calc(var(--x) * 35%));
   }
 }
-
-/* Shorter easing tracks continuous sensor input without lagging behind the phone. */
-.program[open] .tilting .scenery::after,
-.program[open] .tilting .barber-scene,
-.program[open] .tilting.audition img,
-.program[open] .tilting.teaser span,
-.program[open] .tilting::after { transition-duration: .22s }
